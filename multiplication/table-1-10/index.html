@@ -311,11 +311,24 @@ var soundOn=true, actx=null;
 try{ if(localStorage.getItem("h110_sound")==="0") soundOn=false; }catch(e){}
 function setSoundIcon(){ $("soundBtn").textContent=soundOn?"🔊":"🔇"; }
 setSoundIcon();
-$("soundBtn").onclick=function(){ soundOn=!soundOn; setSoundIcon(); try{localStorage.setItem("h110_sound",soundOn?"1":"0");}catch(e){} };
+$("soundBtn").onclick=function(){ soundOn=!soundOn; setSoundIcon(); if(soundOn){ unlockAudio(); tone([660,880],0.09); } try{localStorage.setItem("h110_sound",soundOn?"1":"0");}catch(e){} };
+function getCtx(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended" && actx.resume) actx.resume();
+  }catch(e){}
+  return actx;
+}
+/* unlock audio on every real tap/click (Android needs a gesture; typing on the phone keyboard is not enough) */
+function unlockAudio(){
+  var c=getCtx(); if(!c) return;
+  try{ var b=c.createBuffer(1,1,22050), src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.start(0); }catch(e){}
+}
+["pointerdown","touchstart","mousedown","click","keydown"].forEach(function(ev){ document.addEventListener(ev,unlockAudio,{capture:true,passive:true}); });
 function tone(freqs,dur,type){
   if(!soundOn) return;
   try{
-    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    actx=getCtx(); if(!actx) return;
     var t=actx.currentTime;
     freqs.forEach(function(f,i){
       var o=actx.createOscillator(), g=actx.createGain();
@@ -556,7 +569,7 @@ function nextQuestion(){
   var c=5, gone=false; $("endC").textContent=c;
   function go(){ if(gone) return; gone=true; clearLater(); $("endGo").onclick=null; if(exIdx<EX.length-1) startExercise(exIdx+1); else openSpeed(); }
   $("endGo").onclick=go;
-  (function tick(){ later(function(){ c--; if(c>0){ $("endC").textContent=c; tick(); } else go(); },1000); })();
+  (function tick(){ later(function(){ c--; if(c>0){ $("endC").textContent=c; sTick(); tick(); } else go(); },1000); })();
 }
 
 /* ---------- computer keyboard: digits go to the answer box even before it is clicked ---------- */
@@ -681,6 +694,7 @@ function showResult(newBest){
 }
 function cheer(stars){
   var o=$("cheer");
+  if(stars===3) later(function(){ tone([784,988,1175,1568],0.14); },450); else if(stars===2) later(function(){ tone([659,784],0.14); },450); else later(function(){ tone([392,440],0.16,"triangle"); },450);
   $("chEmo").textContent = stars===3 ? "😄" : stars===2 ? "🙂" : "💪";
   $("chStars").innerHTML = stars===3 ? '<span>⭐</span><span>⭐</span><span>⭐</span>' : "";
   $("chMsg").textContent = stars===3 ? "ممتاز، أحسنت يا ولدي، لقد أجبت إجابات رائعة"
@@ -707,6 +721,7 @@ function setHello(){
 function newRound(){ setHello(); score={}; mistakes=[]; correctKeys={}; speedRes=null; resetUsed(); startExercise(0); }
 try{ playerName=localStorage.getItem("h110_name")||""; $("name").value=playerName; }catch(e){}
 $("startBtn").onclick=function(){
+  unlockAudio(); tone([523,659],0.08);
   playerName=$("name").value.trim().slice(0,30); try{localStorage.setItem("h110_name",playerName);}catch(e){}
   newRound();
 };
