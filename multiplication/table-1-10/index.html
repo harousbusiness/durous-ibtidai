@@ -178,10 +178,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
 .endex{text-align:center;padding:18px 6px}
 .endex .e1{font-size:24px;font-weight:800}
 .endex .e2{font-size:40px;font-weight:800;color:var(--pink);direction:ltr;margin:6px 0}
-.endex .erow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;background:var(--yellow);border-radius:18px;padding:10px 12px}
+.endex .erow{width:100%;border:0;font:inherit;cursor:pointer;box-shadow:0 4px 0 #D99A00;color:inherit;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;background:var(--yellow);border-radius:18px;padding:10px 12px}
 .endex .e3{color:var(--navy);font-size:clamp(19px,6vw,24px);font-weight:800;line-height:1.3}
 .endex .e4{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1}
-.endex .ego{margin-top:12px;font:inherit;font-weight:800;font-size:18px;border:0;border-radius:999px;padding:10px 22px;background:var(--navy);color:#fff;cursor:pointer}
+.endex .erow:active{transform:translateY(2px);box-shadow:0 2px 0 #D99A00}
+.big.txt{direction:rtl;font-size:clamp(20px,6vw,26px);line-height:1.5}
+.mc.qz button{font-size:clamp(20px,6vw,26px);direction:ltr}
+.cheer{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(20,33,61,.55);padding:20px}
+.cheer.on{display:flex}
+.cheer .box{background:#fff;border-radius:26px;padding:22px 18px;text-align:center;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:pop .45s ease-out}
+.cheer .emo{font-size:96px;line-height:1.1}
+.cheer.s2 .emo{font-size:64px} .cheer.s1 .emo{font-size:64px}
+.cheer .st{font-size:46px;letter-spacing:4px}
+.cheer .st span{display:inline-block;animation:starIn .6s ease-out both}
+.cheer .st span:nth-child(2){animation-delay:.2s} .cheer .st span:nth-child(3){animation-delay:.4s}
+.cheer .msg{font-size:clamp(19px,5.6vw,24px);font-weight:800;color:var(--navy);line-height:1.5;margin-top:8px}
+.cheer.s1 .msg{font-size:19px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes starIn{0%{transform:scale(0) rotate(-90deg);opacity:0}80%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0);opacity:1}}
 .hello{background:var(--navy);color:#fff;border-radius:12px;padding:5px 12px;font-size:15px;font-weight:800;text-align:center;margin:0 0 8px}
 .hello b{color:var(--yellow)}
 h3{font-size:19px;font-weight:800;margin:18px 0 8px}
@@ -209,7 +223,7 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
 </header>
 
 <div class="wrap">
-  <div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <section class="card" id="s-start">
     <div class="nmrow">
@@ -235,8 +249,7 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
     <div class="endex hidden" id="exEnd">
       <div class="e1" id="endT"></div>
       <div class="e2" id="endS"></div>
-      <div class="erow"><div class="e3" id="endN"></div><div class="e4" id="endC"></div></div>
-      <button class="ego" id="endGo" type="button">انتقل الآن ⬅</button>
+      <button class="erow" id="endGo" type="button"><span class="e3" id="endN"></span><span class="e4" id="endC"></span></button>
     </div>
   </section>
 
@@ -281,6 +294,7 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
   <footer>حروس للتعليم الابتدائي · دورة حفظ جدول الضرب مع عَمُّو حَرُّوسْ</footer>
 </div>
 <div class="confetti" id="confetti"></div>
+<div class="cheer" id="cheer"><div class="box"><div class="emo" id="chEmo"></div><div class="st" id="chStars"></div><div class="msg" id="chMsg"></div></div></div>
 <script>
 (function(){
 "use strict";
@@ -352,19 +366,39 @@ function buildEx4(){
   return shuffle(f.map(function(fn,i){ return fn(ns[i]); }));
 }
 
+function buildEx5(){
+  var Q=[
+    {b:t1(7,true),  o:["1","7","8","70"], c:"7"},
+    {b:t10(4,false),o:["14","4","40","400"], c:"40"},
+    {b:t1(9,false), o:["9","10","1","90"], c:"9"},
+    {b:t10(6,true), o:["16","60","6","600"], c:"60"},
+    {b:t10(10,true),o:["20","1000","100","10"], c:"100"},
+    {b:(function(){var q=t10(5,true); q.miss="b"; q.ans=10; return q;})(), o:["5","10","1","45"], c:"10", p:"ما العدد الناقص؟"},
+    {b:(function(){var q=t1(8,true); q.miss="b"; q.ans=1; return q;})(), o:["1","0","8","10"], c:"1", p:"ما العدد الناقص؟"},
+    {b:t10(7,false),o:["17","70","107","7"], c:"70"},
+    {b:t10(3,true), o:["3 × 1","30 × 10","3 × 10","10 × 1"], c:"3 × 10", txt:"أي عملية نتيجتها 30؟", fb:"3 × 10 = 30"},
+    {b:t1(7,true),  o:["صفرًا","نفسه","10","ضعفه"], c:"نفسه", txt:"كل عدد مضروب في 1 يساوي…", fb:"كل عدد مضروب في 1 يساوي نفسه"}
+  ];
+  return Q.map(function(z,i){
+    var q=z.b; q.quiz=true; q.id=i; q.opts=z.o; q.correct=z.c; q.prompt=z.p||""; q.txt=z.txt||"";
+    q.fbText = z.fb || (q.miss ? (q.a+" × "+q.b+" = "+q.c) : (q.a+" × "+q.b+" = "+q.c));
+    return q;
+  });
+}
 /* ---------- state ---------- */
 var EX=[
   {key:"ex1",tag:"التمرين 1 · جدول 1",title:"أكمل الجداء",hint:"اكتب الجواب ثم ننتقل تلقائيًا إلى العملية التالية.",build:buildEx1,type:"fill"},
   {key:"ex2",tag:"التمرين 2 · جدول 10",title:"أكمل الجداء",hint:"العملية التي عليها نجمة ⭐ أعدادها أكبر، والقاعدة نفسها.",build:buildEx2,type:"fill"},
   {key:"ex3",tag:"التمرين 3 · جدول 1 وجدول 10",title:"اختر الجواب الصحيح",hint:"انقر على الجواب الصحيح.",build:buildEx3,type:"mc"},
-  {key:"ex4",tag:"التمرين 4 · جدول 1 وجدول 10",title:"أكمل العدد الناقص",hint:"ما العدد الذي يكمل الجداء؟",build:buildEx4,type:"fill"}
+  {key:"ex4",tag:"التمرين 4 · جدول 1 وجدول 10",title:"أكمل العدد الناقص",hint:"ما العدد الذي يكمل الجداء؟",build:buildEx4,type:"fill"},
+  {key:"ex5",tag:"التمرين 5 · كويز",title:"كويز: اختر الجواب الصحيح",hint:"10 أسئلة، انقر على الجواب الصحيح.",build:buildEx5,type:"quiz"}
 ];
 var score={}, mistakes=[], correctKeys={}, speedRes=null, playerName="";
 var exIdx=0, qs=[], qi=0, typed="", busy=true, timers=[];
 function later(fn,ms){ var t=setTimeout(fn,ms); timers.push(t); return t; }
 function clearLater(){ timers.forEach(clearTimeout); timers=[]; }
 
-var STAGES=["s-start","ex1","ex2","ex3","ex4","s-speed","s-result"];
+var STAGES=["s-start","ex1","ex2","ex3","ex4","ex5","s-speed","s-result"];
 function show(sec,stage){
   ["s-start","s-ex","s-speed","s-result"].forEach(function(s){ $(s).classList.toggle("hidden",s!==sec); });
   var idx=STAGES.indexOf(stage||sec), sp=$("steps").children;
@@ -384,7 +418,7 @@ function startExercise(i){
   exIdx=i; var E=EX[i]; qs=E.build(); qi=0; score[E.key]=[0,qs.length];
   $("exTag").textContent=E.tag; $("exTitle").textContent=E.title; $("exHint").textContent=E.hint;
   $("exPlay").classList.remove("ghost"); $("exEnd").classList.add("hidden");
-  $("exIn").classList.toggle("hidden",E.type!=="fill"); $("exMc").classList.toggle("hidden",E.type!=="mc");
+  $("exIn").classList.toggle("hidden",E.type!=="fill"); $("exMc").classList.toggle("hidden",E.type==="fill"); $("exMc").classList.toggle("qz",E.type==="quiz");
   var d=$("dots"); d.innerHTML=""; qs.forEach(function(){ d.appendChild(document.createElement("i")); });
   show("s-ex",E.key); drawQuestion();
 }
@@ -392,7 +426,15 @@ function drawQuestion(){
   var q=qs[qi], E=EX[exIdx]; typed=""; busy=false; clearIdle();
   var dots=$("dots").children; for(var i=0;i<dots.length;i++) dots[i].classList.toggle("cur",i===qi);
   $("exFb").className="fb"; $("exFb").innerHTML=(q.bonus?"⭐ عملية تحدٍّ":"");
-  if(E.type==="mc"){
+  if(E.type==="quiz"){
+    if(q.txt){ $("exQ").className="big txt"; $("qPre").textContent=q.txt; }
+    else { $("exQ").className="big"; $("qPre").innerHTML = q.miss ? eqHtml(q,'<span class="qm">…</span>') : q.a+X+q.b+' = <span class="qm">؟</span>'; }
+    $("qPost").innerHTML=""; if(q.prompt) $("exFb").innerHTML=q.prompt;
+    $("exTap").classList.add("hidden");
+    var mz=$("exMc"); mz.innerHTML="";
+    q.opts.forEach(function(v){ var b=document.createElement("button"); b.type="button"; b.textContent=v; b.dataset.v=v;
+      b.onclick=function(){ if(busy) return; judge(v,b); }; mz.appendChild(b); });
+  } else if(E.type==="mc"){
     $("exQ").className="big"; $("qPre").innerHTML=q.a+X+q.b+' = <span class="qm">؟</span>'; $("qPost").innerHTML="";
     $("exTap").classList.add("hidden");
     var mc=$("exMc"); mc.innerHTML="";
@@ -444,16 +486,17 @@ $("exIn").addEventListener("keydown",function(e){
 });
 function judge(v,btn){
   busy=true; clearIdle(); lockedEx=$("exIn").value;
-  var q=qs[qi], E=EX[exIdx], ok=(v===q.ans), dot=$("dots").children[qi];
+  var q=qs[qi], E=EX[exIdx], ok=q.quiz ? (v===q.correct) : (v===q.ans), dot=$("dots").children[qi];
   dot.classList.remove("cur"); dot.classList.add(ok?"ok":"bad"); dot.textContent=ok?"✔":"✘";
   if(ok){
     score[E.key][0]++; correctKeys[keyOf(q)]=1; sOk();
     $("exFb").className="fb ok"; $("exFb").innerHTML="✔ صحيح!";
     if(btn) btn.classList.add("ok"); else renderTyped("ok");
+    if(q.quiz) $("exQ").classList.add("ok");
   } else {
     mistakes.push({q:q,given:v,ex:E.key}); sBad();
-    $("exFb").className="fb bad"; $("exFb").innerHTML="✘ الجواب الصحيح: "+fullEq(q);
-    if(btn){ btn.classList.add("bad"); $("exMc").querySelectorAll("button").forEach(function(b){ if(Number(b.textContent)===q.ans) b.classList.add("show"); }); }
+    $("exFb").className="fb bad"; $("exFb").innerHTML="✘ الجواب الصحيح: "+(q.quiz ? '<span class="ex">'+esc(q.fbText)+'</span>' : fullEq(q));
+    if(btn){ btn.classList.add("bad"); $("exMc").querySelectorAll("button").forEach(function(b){ if(q.quiz ? b.dataset.v===q.correct : Number(b.textContent)===q.ans) b.classList.add("show"); }); }
     else renderTyped("bad");
     $("exQ").classList.remove("shake"); void $("exQ").offsetWidth; $("exQ").classList.add("shake");
   }
@@ -464,13 +507,13 @@ function nextQuestion(){
   if(qi<qs.length){ drawQuestion(); return; }
   var E=EX[exIdx], s=score[E.key];
   $("exPlay").classList.add("ghost"); $("exEnd").classList.remove("hidden"); $("exIn").value=""; updTap();
-  $("endT").textContent="انتهى "+E.tag.split(" · ")[0]+"!";
+  var fr=s[1]? s[0]/s[1] : 0;
+  $("endT").textContent="انتهى "+E.tag.split(" · ")[0]+"! "+(fr>=0.9?"😄":fr>=0.7?"🙂":"💪");
   $("endS").textContent=s[0]+" / "+s[1];
-  $("endN").textContent = exIdx<EX.length-1 ? "انتقل إلى التمرين "+(exIdx+2) : "انتقل إلى تحدّي السرعة";
+  $("endN").textContent = (exIdx<EX.length-1 ? "انتقل إلى التمرين "+(exIdx+2) : "انتقل إلى تحدّي السرعة")+" ⬅";
   sWin();
   var c=5, gone=false; $("endC").textContent=c;
   function go(){ if(gone) return; gone=true; clearLater(); $("endGo").onclick=null; if(exIdx<EX.length-1) startExercise(exIdx+1); else openSpeed(); }
-  $("endGo").textContent = exIdx<EX.length-1 ? "انتقل الآن ⬅" : "ابدأ التحدّي الآن ⬅";
   $("endGo").onclick=go;
   (function tick(){ later(function(){ c--; if(c>0){ $("endC").textContent=c; tick(); } else go(); },1000); })();
 }
@@ -550,7 +593,7 @@ function showResult(newBest){
   $("rStars").innerHTML=[1,2,3].map(function(i){ return '<span class="'+(i<=stars?"":"off")+'">⭐</span>'; }).join("");
   $("rNum").textContent=got+" / "+tot;
   $("rTitle").textContent = playerName? ("حوصلة "+playerName) : "حوصلة التمارين";
-  var names={ex1:"التمرين 1: جدول 1",ex2:"التمرين 2: جدول 10",ex3:"التمرين 3: اختر الجواب",ex4:"التمرين 4: العدد الناقص"};
+  var names={ex1:"التمرين 1: جدول 1",ex2:"التمرين 2: جدول 10",ex3:"التمرين 3: اختر الجواب",ex4:"التمرين 4: العدد الناقص",ex5:"التمرين 5: كويز"};
   var h=EX.map(function(E){ var s=score[E.key]||[0,0]; return "<tr><td>"+names[E.key]+"</td><td>"+s[0]+" / "+s[1]+"</td></tr>"; }).join("");
   if(speedRes) h+="<tr><td>تحدّي السرعة (60 ثانية)</td><td>✔ "+speedRes[0]+" &nbsp; ✘ "+speedRes[1]+"</td></tr>";
   if(newBest) h+="<tr><td colspan='2' style='border-radius:12px;text-align:center;direction:rtl'>🎉 رقم قياسي جديد في تحدّي السرعة!</td></tr>";
@@ -558,13 +601,15 @@ function showResult(newBest){
 
   /* mistakes list (each operation once) */
   var seen={}, list=[];
-  mistakes.forEach(function(m){ var k=keyOf(m.q)+(m.q.miss||""); if(!seen[k]){ seen[k]=1; list.push(m); } });
+  mistakes.forEach(function(m){ var k=m.q.quiz ? "z"+m.q.id : keyOf(m.q)+(m.q.miss||""); if(!seen[k]){ seen[k]=1; list.push(m); } });
   var eb=$("rErrs");
   if(!list.length) eb.innerHTML='<div class="noerr">لا يوجد أي خطأ! 🎉</div>';
   else eb.innerHTML=list.slice(0,12).map(function(m){
-    var q=m.q, shown = q.miss ? '<span class="ex">'+eqHtml(q,'<span style="color:var(--green)">'+q.ans+'</span>').replace(/<span class="op">×<\/span>/,"×")+'</span>'
+    var q=m.q, shown = q.quiz ? '<span class="ex">'+(q.txt? esc(q.txt)+' <span style="color:var(--green)">'+esc(q.correct)+'</span>' : (q.miss ? eqHtml(q,'<span style="color:var(--green)">'+q.ans+'</span>').replace(/<span class="op">×<\/span>/,"×") : q.a+" × "+q.b+' = <span style="color:var(--green)">'+q.c+'</span>'))+'</span>'
+                    : q.miss ? '<span class="ex">'+eqHtml(q,'<span style="color:var(--green)">'+q.ans+'</span>').replace(/<span class="op">×<\/span>/,"×")+'</span>'
                               : '<span class="ex">'+q.a+" × "+q.b+' = <span style="color:var(--green)">'+q.c+'</span></span>';
-    return '<div class="err">'+shown+'<span class="you">جوابك: '+(isNaN(m.given)?"—":m.given)+'</span></div>';
+    var gv = typeof m.given==="string" ? esc(m.given) : (isNaN(m.given)?"—":m.given);
+    return '<div class="err">'+shown+'<span class="you">جوابك: '+gv+'</span></div>';
   }).join("") + (list.length>12 ? '<div class="err" style="justify-content:center">و'+(list.length-12)+' أخطاء أخرى</div>' : "");
 
   /* advice */
@@ -593,6 +638,18 @@ function showResult(newBest){
   $("rAdv").innerHTML=adv.join("");
 
   show("s-result"); sWin(); if(stars>=2) confetti();
+  cheer(stars);
+}
+function cheer(stars){
+  var o=$("cheer");
+  $("chEmo").textContent = stars===3 ? "😄" : stars===2 ? "🙂" : "💪";
+  $("chStars").innerHTML = stars===3 ? '<span>⭐</span><span>⭐</span><span>⭐</span>' : "";
+  $("chMsg").textContent = stars===3 ? "ممتاز، أحسنت يا ولدي، لقد أجبت إجابات رائعة"
+                         : stars===2 ? "أحسنت! واصل وستصل إلى 3 نجوم"
+                         : "يمكنك المحاولة من جديد يا بني، فقط انتبه";
+  o.className="cheer s"+stars; void o.offsetWidth; o.classList.add("on");
+  var t=setTimeout(function(){ o.classList.remove("on"); }, stars===3?4500:3500);
+  o.onclick=function(){ clearTimeout(t); o.classList.remove("on"); };
 }
 function confetti(){
   var c=$("confetti"), cols=["#FFC93C","#E5307E","#14213D","#22A95B","#FFE08A"]; c.innerHTML="";
