@@ -26,12 +26,12 @@ body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;font-weight:70
 header{background:var(--navy);color:#fff;border-radius:0 0 26px 26px;padding:14px 16px 18px;position:relative;overflow:hidden;
   box-shadow:0 6px 0 var(--yellow)}
 header:before{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:rgba(229,48,126,.25)}
-.hrow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.logo{width:70px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.hrow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;position:relative}
+.logo{width:50px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .hl{white-space:nowrap;overflow:hidden;max-width:100%;margin:0}
 .brand{font-size:clamp(13px,4.2vw,17px);color:var(--yellow2)}
 .course{font-size:clamp(14px,4.6vw,18px);color:#fff;font-weight:800;opacity:.92}
-h1{font-weight:800;font-size:clamp(20px,7.2vw,32px);line-height:1.3;margin:2px 0 0}
+h1{font-weight:800;font-size:clamp(19px,6.4vw,28px);line-height:1.25;margin:0}
 h1 .n{color:var(--yellow)}
 .sub{font-size:clamp(13px,4.2vw,17px);color:#cfd6e6}
 .sound{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;
@@ -115,7 +115,7 @@ input.name:focus{border-color:var(--yellow)}
 .pill.w{background:var(--red2);color:var(--red)}
 .bar{height:12px;border-radius:8px;background:#eee3c6;overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));width:100%;transition:width 1s linear}
-.big{direction:ltr;text-align:center;font-size:44px;font-weight:800;margin:4px 0 10px;border-radius:18px;padding:12px 6px;background:#fffdf6;border:2px solid #ece3ca;transition:background .15s}
+.big{direction:ltr;text-align:center;font-size:clamp(28px,8.5vw,36px);font-weight:800;margin:4px 0 8px;border-radius:16px;padding:8px 6px;scroll-margin-top:10px;background:#fffdf6;border:2px solid #ece3ca;transition:background .15s}
 .big .op{color:var(--pink)} .big .ans{display:inline-block;min-width:92px;border-bottom:4px solid var(--yellow);color:var(--navy)}
 .big.ok{background:var(--green2);border-color:var(--green)} .big.bad{background:var(--red2);border-color:var(--red)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
@@ -174,9 +174,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
 .endex{text-align:center;padding:18px 6px}
 .endex .e1{font-size:24px;font-weight:800}
 .endex .e2{font-size:40px;font-weight:800;color:var(--pink);direction:ltr;margin:6px 0}
-.endex .e3{color:var(--navy);font-size:clamp(28px,9vw,40px);font-weight:800;line-height:1.3;margin-top:14px;background:var(--yellow);border-radius:20px;padding:16px 10px}
-.endex .e4{font-size:64px;font-weight:800;color:var(--pink);margin-top:10px;line-height:1}
-.hello{background:var(--navy);color:#fff;border-radius:16px;padding:10px 14px;font-size:clamp(17px,5vw,21px);font-weight:800;text-align:center;margin:0 0 12px}
+.endex .erow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;background:var(--yellow);border-radius:18px;padding:10px 12px}
+.endex .e3{color:var(--navy);font-size:clamp(19px,6vw,24px);font-weight:800;line-height:1.3}
+.endex .e4{flex:none;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1}
+.endex .ego{margin-top:12px;font:inherit;font-weight:800;font-size:18px;border:0;border-radius:999px;padding:10px 22px;background:var(--navy);color:#fff;cursor:pointer}
+.hello{background:var(--navy);color:#fff;border-radius:12px;padding:5px 12px;font-size:15px;font-weight:800;text-align:center;margin:0 0 8px}
 .hello b{color:var(--yellow)}
 h3{font-size:19px;font-weight:800;margin:18px 0 8px}
 .errs{display:grid;gap:8px}
@@ -238,8 +240,8 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
     <div class="endex hidden" id="exEnd">
       <div class="e1" id="endT"></div>
       <div class="e2" id="endS"></div>
-      <div class="e3" id="endN"></div>
-      <div class="e4" id="endC"></div>
+      <div class="erow"><div class="e3" id="endN"></div><div class="e4" id="endC"></div></div>
+      <button class="ego" id="endGo" type="button">انتقل الآن ⬅</button>
     </div>
   </section>
 
@@ -418,7 +420,13 @@ function digits(v){
                   .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x6F0);})
                   .replace(/\D/g,"").slice(0,4);
 }
-function focusIn(inp){ try{ inp.focus({preventScroll:true}); }catch(e){ try{inp.focus();}catch(e2){} } }
+function showQ(inp){
+  var box=inp.closest(".big"); if(!box) return;
+  setTimeout(function(){ try{ box.scrollIntoView({block:"start",behavior:"smooth"}); }catch(e){ try{box.scrollIntoView(true);}catch(e2){} } },60);
+}
+["exIn","sIn"].forEach(function(id){ var el=$(id); el.addEventListener("focus",function(){ showQ(el); }); });
+if(window.visualViewport){ window.visualViewport.addEventListener("resize",function(){ var a=document.activeElement; if(a && a.classList && a.classList.contains("ain")) showQ(a); }); }
+function focusIn(inp){ try{ inp.focus({preventScroll:true}); }catch(e){ try{inp.focus();}catch(e2){} } showQ(inp); }
 function updTap(){
   var ex=!$("s-ex").classList.contains("hidden") && EX[exIdx] && EX[exIdx].type==="fill" && !$("exPlay").classList.contains("ghost");
   $("exTap").classList.toggle("hidden", !ex || document.activeElement===$("exIn"));
@@ -465,9 +473,11 @@ function nextQuestion(){
   $("endS").textContent=s[0]+" / "+s[1];
   $("endN").textContent = exIdx<EX.length-1 ? "انتقل إلى التمرين "+(exIdx+2) : "انتقل إلى تحدّي السرعة";
   sWin();
-  var c=5; $("endC").textContent=c;
-  (function tick(){ later(function(){ c--; if(c>0){ $("endC").textContent=c; tick(); }
-    else { if(exIdx<EX.length-1) startExercise(exIdx+1); else openSpeed(); } },1000); })();
+  var c=5, gone=false; $("endC").textContent=c;
+  function go(){ if(gone) return; gone=true; clearLater(); $("endGo").onclick=null; if(exIdx<EX.length-1) startExercise(exIdx+1); else openSpeed(); }
+  $("endGo").textContent = exIdx<EX.length-1 ? "انتقل الآن ⬅" : "ابدأ التحدّي الآن ⬅";
+  $("endGo").onclick=go;
+  (function tick(){ later(function(){ c--; if(c>0){ $("endC").textContent=c; tick(); } else go(); },1000); })();
 }
 
 /* ---------- computer keyboard: digits go to the answer box even before it is clicked ---------- */
@@ -600,7 +610,7 @@ function confetti(){
 /* ---------- flow ---------- */
 function esc(v){ return String(v).replace(/[&<>"']/g,function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
 function setHello(){
-  var h = playerName ? "👋 مرحبًا يا <b>"+esc(playerName)+"</b>، أجب يا بني" : "👋 مرحبًا، أجب يا بني";
+  var h = playerName ? "👋 مرحبًا يا <b>"+esc(playerName)+"</b>" : "👋 مرحبًا";
   $("exHello").innerHTML=h; $("sHello").innerHTML=h;
 }
 function newRound(){ setHello(); score={}; mistakes=[]; correctKeys={}; speedRes=null; startExercise(0); }
