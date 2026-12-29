@@ -62,6 +62,10 @@ h2{font-size:22px;font-weight:800;margin:10px 0 4px}
 .ex .y{color:#D99A00} .ex .p{color:var(--pink)}
 
 label.nm{display:block;font-size:16px;margin:16px 0 6px}
+.nmrow{display:flex;align-items:flex-end;gap:4px;margin:6px 0 2px}
+.nmrow label.nm{margin:0 0 30px;font-size:24px;font-weight:800;color:var(--navy)}
+.nmrow .arw{width:84px;height:64px;flex:none}
+#name::placeholder{color:#b9b3a6;opacity:.55}
 input.name{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid #e4d9bd;background:#fffdf6;outline:none}
 input.name:focus{border-color:var(--yellow)}
 
@@ -208,21 +212,12 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
   <div class="steps" id="steps"><span></span><span></span><span></span><span></span><span></span></div>
 
   <section class="card" id="s-start">
-    <span class="tag">قبل أن نبدأ</span>
-    <h2>تذكّر القاعدتين</h2>
-    <div class="rules">
-      <div class="rule r1"><b class="k">1</b>
-        <p>الضرب في <b>1</b> يعطينا العدد نفسه.<br>
-        <span class="ex">7 <span class="p">×</span> 1 = <span class="y">7</span></span> &nbsp;و&nbsp; <span class="ex">1 <span class="p">×</span> 7 = <span class="y">7</span></span></p></div>
-      <div class="rule r2"><b class="k">2</b>
-        <p>عند الضرب في <b>10</b> نكتب العدد ونضع صفرًا على يمينه.
-        <small>لا يهم أين يكون الـ 10: قبل العدد أو بعده.</small>
-        <span class="ex">4 <span class="p">×</span> 10 = 4<span class="y">0</span></span> &nbsp;و&nbsp; <span class="ex">10 <span class="p">×</span> 4 = 4<span class="y">0</span></span></p></div>
+    <div class="nmrow">
+      <label class="nm" for="name">اكتب اسمك</label>
+      <svg class="arw" viewBox="0 0 90 70" aria-hidden="true"><path d="M78 10 C 40 6, 18 22, 20 56" fill="none" stroke="#E5307E" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/><path d="M10 46 L20 60 L30 47" fill="none" stroke="#E5307E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <label class="nm" for="name">اكتب اسمك:</label>
-    <input class="name" id="name" maxlength="30" placeholder="مثلًا: أمين" autocomplete="off">
+    <input class="name" id="name" maxlength="30" placeholder="أمين" autocomplete="off">
     <button class="btn" id="startBtn">ابدأ التمارين ⬅</button>
-    <p class="hint" style="text-align:center;margin-top:12px">5 مراحل: 4 تمارين وتحدّي السرعة</p>
   </section>
 
   <section class="card hidden" id="s-ex">
