@@ -453,8 +453,25 @@ function show(sec,stage){
   ["s-start","s-ex","s-speed","s-result"].forEach(function(s){ $(s).classList.toggle("hidden",s!==sec); });
   var idx=STAGES.indexOf(stage||sec), sp=$("steps").children;
   for(var i=0;i<sp.length;i++){ sp[i].className = sec==="s-result"?"done" : (i<idx-1?"done":(i===idx-1?"on":"")); }
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(sec==="s-ex"||sec==="s-speed") pin(); else { pinned=null; document.body.style.minHeight=""; window.scrollTo(0,0); }
 }
+/* ---------- keep the question fixed in one place ----------
+   The page is placed once when an exercise opens, leaving room for the phone keyboard. It never moves from one question to the next. */
+var pinned=null, TOUCH=!!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
+function pin(){
+  var ex=!$("s-ex").classList.contains("hidden"), sec=ex?$("s-ex"):$("s-speed");
+  if(sec.classList.contains("hidden")){ pinned=null; return; }
+  var y=window.pageYOffset, top=sec.getBoundingClientRect().top+y-8;
+  var q=ex?$("exQ"):$("bigQ"), r=q.getBoundingClientRect();
+  if(r.height){
+    var H=window.innerHeight, room=TOUCH ? Math.min(H, Math.max(window.screen.height,H)*0.46) : H;
+    top=Math.max(top, r.bottom+y+42-room);
+  }
+  pinned=Math.max(0,Math.round(top));
+  document.body.style.minHeight=(pinned+Math.max(window.innerHeight,document.documentElement.clientHeight))+"px";
+  window.scrollTo(0,pinned);
+}
+function hold(){ if(pinned===null) return; if(Math.abs(window.pageYOffset-pinned)>1) window.scrollTo(0,pinned); }
 function eqHtml(q,slot,showAns){
   var A = q.miss==="a" ? slot : q.a, B = q.miss==="b" ? slot : q.b, C = q.miss ? q.c : slot;
   return A+X+B+" = "+C;
@@ -508,8 +525,7 @@ function digits(v){
                   .replace(/\D/g,"").slice(0,4);
 }
 function showQ(inp){
-  var box = inp.id==="sIn" ? $("timerbox") : inp.closest(".big"); if(!box) return;
-  setTimeout(function(){ try{ box.scrollIntoView({block:"start",behavior:"smooth"}); }catch(e){ try{box.scrollIntoView(true);}catch(e2){} } },60);
+  hold(); setTimeout(hold,60); setTimeout(hold,350);
 }
 ["exIn","sIn"].forEach(function(id){ var el=$(id); el.addEventListener("focus",function(){ showQ(el); }); });
 if(window.visualViewport){ window.visualViewport.addEventListener("resize",function(){ var a=document.activeElement; if(a && a.classList && a.classList.contains("ain")) showQ(a); }); }
@@ -616,7 +632,7 @@ function sjudge(){
   $("sOk").textContent="✔ "+okN; $("sBad").textContent="✘ "+badN;
 }
 function startSpeed(){
-  $("speedIntro").classList.add("hidden"); $("speedGame").classList.remove("hidden");
+  $("speedIntro").classList.add("hidden"); $("speedGame").classList.remove("hidden"); pin();
   mistakes=mistakes.filter(function(m){ return m.ex!=="speed"; });
   spUsed={}; okN=0; badN=0; left=SPEED; running=true; $("sOk").textContent="✔ 0"; $("sBad").textContent="✘ 0";
   $("tm").textContent="⏱ "+left; $("tm").classList.remove("low"); $("tbar").style.transition="none"; $("tbar").style.width="100%";
