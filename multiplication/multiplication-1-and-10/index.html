@@ -227,6 +227,54 @@ body.play .dots{gap:5px} body.play .dots i{width:24px;height:24px}
 body.play #s-speed.game .hello{display:none}
 body.play.tight .steps{visibility:hidden;height:0;margin:8px 0 0}
 body.play.tight .hello,body.play.tight #s-ex .hint{display:none}
+
+/* ---------- fill the whole screen on every device ---------- */
+body{display:flex;flex-direction:column;min-height:var(--vh,100vh)}
+header,footer{flex:none}
+.wrap{flex:1 0 auto;display:flex;flex-direction:column;width:100%;max-width:min(94vw,860px);padding:0 0 10px}
+.steps{flex:none;width:100%}
+.steps span{max-width:none}
+.wrap>.card{flex:1 0 auto;display:flex;flex-direction:column}
+.card>.tag{align-self:flex-start}
+footer{margin-top:10px}
+#s-start{justify-content:center;gap:calc(var(--vh,700px)*.022)}
+#s-start .logo,body:not(.play) .logo{width:clamp(50px,calc(var(--vh,700px)*.1),96px)}
+#s-start .nmrow label.nm{font-size:clamp(24px,calc(var(--vh,700px)*.042),40px)}
+#s-start input.name{font-size:clamp(18px,calc(var(--vh,700px)*.032),28px);padding:clamp(12px,calc(var(--vh,700px)*.024),22px) 16px}
+#s-start .btn{font-size:clamp(20px,calc(var(--vh,700px)*.036),32px);padding:clamp(14px,calc(var(--vh,700px)*.028),26px)}
+#exPlay:not(.ghost),#speedGame,#speedIntro,#exEnd{flex:1 0 auto;display:flex;flex-direction:column}
+#speedIntro,#exEnd{justify-content:center}
+body.kb #exEnd{justify-content:flex-start}
+#speedIntro .hint{font-size:clamp(16px,calc(var(--vh,700px)*.028),24px);text-align:center;line-height:1.7}
+#speedIntro .btn{font-size:clamp(22px,calc(var(--vh,700px)*.04),36px);padding:clamp(16px,calc(var(--vh,700px)*.035),34px)}
+body:not(.kb) .endex .e1{font-size:clamp(24px,calc(var(--vh,700px)*.045),44px)}
+body:not(.kb) .endex .e2{font-size:clamp(40px,calc(var(--vh,700px)*.09),84px)}
+body:not(.kb) .endex .erow{padding:clamp(10px,calc(var(--vh,700px)*.028),26px) 12px}
+.big{display:flex;align-items:center;justify-content:center;gap:.22em;flex:1 0 66px;font-size:clamp(28px,min(8.5vw,calc(var(--vh,700px)*.085)),72px)}
+.big input.ain{margin:0}
+.big.txt{font-size:clamp(20px,min(6vw,calc(var(--vh,700px)*.05)),42px)}
+.fb{flex:none;margin:0 0 8px;font-size:clamp(18px,calc(var(--vh,700px)*.026),26px)}
+.mc{flex:2.2 0 140px;grid-auto-rows:1fr}
+.mc button{padding:8px 4px;font-size:clamp(28px,min(8.5vw,calc(var(--vh,700px)*.055)),52px)}
+.mc.qz button{font-size:clamp(20px,min(6.4vw,calc(var(--vh,700px)*.045)),40px)}
+body.touch #exPlay.fill .big,body.touch #speedGame .big{flex:none;height:var(--qh,66px)}
+body.touch .tap{flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:0;border:3px dashed #f2a9c8;border-radius:20px;background:#fff6fa;
+  font-size:clamp(17px,calc(var(--vh,700px)*.03),26px);padding:0 14px;line-height:1.6;cursor:pointer}
+body.play.xl .logo{width:56px} body.play.xl h1{font-size:30px}
+body.play.xl .card{padding:18px 26px 22px}
+body.play.xl .hello{font-size:19px;padding:6px 12px} body.play.xl .tag{font-size:18px;padding:4px 18px}
+body.play.xl h2{font-size:28px;margin:8px 0 4px} body.play.xl .hint{font-size:18px;margin-bottom:12px}
+body.play.xl .dots{gap:9px;margin:4px 0 14px} body.play.xl .dots i{width:34px;height:34px;font-size:17px}
+body.flat .hrow{flex-direction:row;justify-content:center;gap:10px}
+body.flat:not(.play) .logo,body.play.flat .logo{width:28px}
+body.flat header,body.play.flat header{padding:4px 12px 6px}
+body.play.flat .hello,body.play.flat #s-ex .hint{display:none}
+body.flat .steps{margin:8px 0 6px}
+body.play.flat .mc{grid-template-columns:repeat(4,1fr);flex-basis:56px}
+body.play.flat .fb{min-height:24px;margin:0 0 4px}
+body.play.flat .big{flex-basis:56px}
+body.flat .tap{display:none!important}
+body.kb .endex{padding:2px 6px} body.kb .endex .e2{font-size:30px;margin:0} body.kb .endex .erow{margin-top:6px}
 </style>
 </head>
 <body>
@@ -259,7 +307,7 @@ body.play.tight .hello,body.play.tight #s-ex .hint{display:none}
     <div id="exPlay">
       <div class="dots" id="dots"></div>
       <div class="big" id="exQ"><span id="qPre"></span><input class="ain" id="exIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="4" placeholder="؟" aria-label="اكتب الجواب"><span id="qPost"></span></div>
-      <div class="tap hidden" id="exTap">👆 انقر على المربع لتكتب الجواب</div>
+      <div class="tap hidden" id="exTap">👆 انقر هنا لتكتب الجواب</div>
       <div class="fb" id="exFb"></div>
       <div class="mc hidden" id="exMc"></div>
     </div>
@@ -287,7 +335,7 @@ body.play.tight .hello,body.play.tight #s-ex .hint{display:none}
       </div>
       <div class="bar"><i id="tbar"></i></div>
       <div class="big" id="bigQ"><span id="sPre"></span><input class="ain" id="sIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="4" placeholder="؟" aria-label="اكتب الجواب"><span id="sFix" class="sfix"></span></div>
-      <div class="tap hidden" id="sTap">👆 انقر على المربع لتكتب الجواب</div>
+      <div class="tap hidden" id="sTap">👆 انقر هنا لتكتب الجواب</div>
     </div>
   </section>
 
@@ -481,16 +529,35 @@ function pin(){
   var ex=!$("s-ex").classList.contains("hidden"), sec=ex?$("s-ex"):$("s-speed");
   if(sec.classList.contains("hidden")){ pinned=null; return; }
   document.body.style.minHeight=""; window.scrollTo(0,0);
+  document.body.style.setProperty("--qh","66px");
   var y=window.pageYOffset, top=0;   /* the header is sticky, so the page normally does not scroll at all */
-  var q=ex?$("exQ"):$("bigQ"), r=q.getBoundingClientRect();
-  if(r.height){
-    var H=window.innerHeight, room=TOUCH ? Math.min(H, Math.max(window.screen.height,H)*0.46) : H;
+  var q=ex?$("exQ"):$("bigQ"), r=q.getBoundingClientRect(), typing=TOUCH && (!ex || $("exPlay").classList.contains("fill"));
+  if(r.height && typing){
+    var H=VH, room=Math.min(H, Math.max(300, Math.max(window.screen.height,H)*0.46));
+    var free=room-(ex?38:12)-(r.top+y);   /* the question box grows to use the space above the phone keyboard */
+    document.body.style.setProperty("--qh",Math.round(Math.max(66,Math.min(free,150)))+"px"); r=q.getBoundingClientRect();
     top=Math.max(top, r.bottom+y+(ex?38:12)-room);
   }
   pinned=Math.max(0,Math.round(top));
-  document.body.style.minHeight=(pinned+Math.max(window.innerHeight,document.documentElement.clientHeight))+"px";
+  if(pinned) document.body.style.minHeight=(pinned+VH)+"px";
   window.scrollTo(0,pinned);
 }
+/* real screen height, not counting the phone keyboard; "kb" = the keyboard is open */
+var VH=window.innerHeight, VW=window.innerWidth;
+function fit(){
+  var w=window.innerWidth, h=window.innerHeight, turned=w!==VW;
+  if(turned || h>=VH*0.8){ VH=h; VW=w; }
+  var seen=window.visualViewport ? window.visualViewport.height*(window.visualViewport.scale||1) : h;
+  document.body.classList.toggle("touch",TOUCH);
+  document.body.classList.toggle("xl",VW>=700 && VH>=700);
+  document.body.classList.toggle("flat",VW>VH && VH<=520);
+  document.body.classList.toggle("kb",TOUCH && seen<VH*0.8);
+  document.body.style.setProperty("--vh",VH+"px");
+  if(turned) pin();
+}
+fit();
+window.addEventListener("resize",function(){ fit(); updTap(); });
+if(window.visualViewport) window.visualViewport.addEventListener("resize",function(){ fit(); updTap(); });
 function hold(){ if(pinned===null) return; if(Math.abs(window.pageYOffset-pinned)>1) window.scrollTo(0,pinned); }
 function eqHtml(q,slot,showAns){
   var A = q.miss==="a" ? slot : q.a, B = q.miss==="b" ? slot : q.b, C = q.miss ? q.c : slot;
@@ -504,7 +571,7 @@ function startExercise(i){
   clearLater();
   exIdx=i; var E=EX[i]; qs=E.build(); qi=0; score[E.key]=[0,qs.length];
   $("exTag").textContent=E.tag; $("exTitle").textContent=E.title; $("exHint").textContent=E.hint;
-  $("exPlay").classList.remove("ghost"); $("exEnd").classList.add("hidden");
+  $("exPlay").classList.remove("ghost"); $("exPlay").classList.toggle("fill",E.type==="fill"); $("exEnd").classList.add("hidden");
   $("exIn").classList.toggle("hidden",E.type!=="fill"); $("exMc").classList.toggle("hidden",E.type==="fill"); $("exMc").classList.toggle("qz",E.type==="quiz");
   var d=$("dots"); d.innerHTML=""; qs.forEach(function(){ d.appendChild(document.createElement("i")); });
   show("s-ex",E.key); drawQuestion();
@@ -552,12 +619,13 @@ if(window.visualViewport){ window.visualViewport.addEventListener("resize",funct
 function focusIn(inp){ try{ inp.focus({preventScroll:true}); }catch(e){ try{inp.focus();}catch(e2){} } showQ(inp); }
 function updTap(){
   var ex=!$("s-ex").classList.contains("hidden") && EX[exIdx] && EX[exIdx].type==="fill" && !$("exPlay").classList.contains("ghost");
-  $("exTap").classList.toggle("hidden", !ex || document.activeElement===$("exIn"));
-  var sp=running; $("sTap").classList.toggle("hidden", !sp || document.activeElement===$("sIn"));
+  $("exTap").classList.toggle("hidden", !ex || (TOUCH ? document.body.classList.contains("kb") : document.activeElement===$("exIn")));
+  var sp=running; $("sTap").classList.toggle("hidden", !sp || (TOUCH ? document.body.classList.contains("kb") : document.activeElement===$("sIn")));
 }
 ["exIn","sIn"].forEach(function(id){ $(id).addEventListener("focus",updTap); $(id).addEventListener("blur",function(){ setTimeout(updTap,50); }); });
 $("exQ").addEventListener("click",function(){ if(EX[exIdx] && EX[exIdx].type==="fill") focusIn($("exIn")); });
 $("bigQ").addEventListener("click",function(){ focusIn($("sIn")); });
+[["exTap","exIn"],["sTap","sIn"]].forEach(function(p){ $(p[0]).addEventListener("click",function(){ var i=$(p[1]); i.blur(); focusIn(i); }); });
 var lockedEx="";
 $("exIn").addEventListener("input",function(){
   var inp=this;
