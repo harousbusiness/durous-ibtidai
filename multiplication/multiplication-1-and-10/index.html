@@ -211,6 +211,22 @@ h3{font-size:19px;font-weight:800;margin:18px 0 8px}
 .adv.r1{background:var(--pink2)} .adv.r10{background:#FFF1C9} .adv.oth{background:#E8EEFB}
 .adv b.t{display:block;font-size:18px;margin-bottom:2px}
 .adv .lst{direction:ltr;text-align:right;font-weight:800;color:var(--navy);margin-top:4px}
+/* after the start screen: logo + title stay fixed at the top */
+body.play header{position:sticky;top:0;z-index:20;padding:5px 12px 8px;border-radius:0 0 20px 20px;box-shadow:0 4px 0 var(--yellow)}
+body.play .logo{width:40px}
+body.play h1{font-size:clamp(18px,5.6vw,23px);line-height:1.2}
+body.play .steps{margin:12px 0 8px}
+body.play .steps span{height:6px}
+body.play .card{padding-top:10px}
+body.play .hello{margin-bottom:6px;padding:3px 12px}
+body.play .tag{padding:2px 12px}
+body.play h2{font-size:clamp(17px,5.2vw,21px);line-height:1.25;margin:4px 0 2px}
+body.play .hint{margin-bottom:8px;font-size:14px}
+body.play .dots{margin:2px 0 8px}
+body.play .dots{gap:5px} body.play .dots i{width:24px;height:24px}
+body.play #s-speed.game .hello{display:none}
+body.play.tight .steps{visibility:hidden;height:0;margin:8px 0 0}
+body.play.tight .hello,body.play.tight #s-ex .hint{display:none}
 </style>
 </head>
 <body>
@@ -453,6 +469,9 @@ function show(sec,stage){
   ["s-start","s-ex","s-speed","s-result"].forEach(function(s){ $(s).classList.toggle("hidden",s!==sec); });
   var idx=STAGES.indexOf(stage||sec), sp=$("steps").children;
   for(var i=0;i<sp.length;i++){ sp[i].className = sec==="s-result"?"done" : (i<idx-1?"done":(i===idx-1?"on":"")); }
+  document.body.classList.toggle("play",sec!=="s-start");
+  document.body.classList.toggle("tight",TOUCH && window.screen.height<760);
+  $("s-speed").classList.remove("game");
   if(sec==="s-ex"||sec==="s-speed") pin(); else { pinned=null; document.body.style.minHeight=""; window.scrollTo(0,0); }
 }
 /* ---------- keep the question fixed in one place ----------
@@ -461,11 +480,12 @@ var pinned=null, TOUCH=!!(window.matchMedia && window.matchMedia("(pointer:coars
 function pin(){
   var ex=!$("s-ex").classList.contains("hidden"), sec=ex?$("s-ex"):$("s-speed");
   if(sec.classList.contains("hidden")){ pinned=null; return; }
-  var y=window.pageYOffset, top=sec.getBoundingClientRect().top+y-8;
+  document.body.style.minHeight=""; window.scrollTo(0,0);
+  var y=window.pageYOffset, top=0;   /* the header is sticky, so the page normally does not scroll at all */
   var q=ex?$("exQ"):$("bigQ"), r=q.getBoundingClientRect();
   if(r.height){
     var H=window.innerHeight, room=TOUCH ? Math.min(H, Math.max(window.screen.height,H)*0.46) : H;
-    top=Math.max(top, r.bottom+y+42-room);
+    top=Math.max(top, r.bottom+y+(ex?38:12)-room);
   }
   pinned=Math.max(0,Math.round(top));
   document.body.style.minHeight=(pinned+Math.max(window.innerHeight,document.documentElement.clientHeight))+"px";
@@ -632,7 +652,7 @@ function sjudge(){
   $("sOk").textContent="✔ "+okN; $("sBad").textContent="✘ "+badN;
 }
 function startSpeed(){
-  $("speedIntro").classList.add("hidden"); $("speedGame").classList.remove("hidden"); pin();
+  $("speedIntro").classList.add("hidden"); $("speedGame").classList.remove("hidden"); $("s-speed").classList.add("game"); pin();
   mistakes=mistakes.filter(function(m){ return m.ex!=="speed"; });
   spUsed={}; okN=0; badN=0; left=SPEED; running=true; $("sOk").textContent="✔ 0"; $("sBad").textContent="✘ 0";
   $("tm").textContent="⏱ "+left; $("tm").classList.remove("low"); $("tbar").style.transition="none"; $("tbar").style.width="100%";
